@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2773 >>
+stream
+BT
+/F1 10 Tf
+50 755 Td
+14 TL
+/F2 15 Tf (MOTHEESHWARAN KUMARESAN) Tj T*
+/F1 10 Tf (Aspiring Penetration Tester | Aspiring Red Teamer | Cybersecurity Student) Tj T*
+(Tamil Nadu, India | motheeshwaranmottukumaresan@gmail.com | +91 6381628820) Tj T*
+(--------------------------------------------------------------------------------) Tj T*
+/F2 10.5 Tf (SUMMARY) Tj T*
+/F1 9.5 Tf (Computer Science and Cybersecurity student focused on offensive security,) Tj T*
+(penetration testing, and practical vulnerability research across web) Tj T*
+(applications, networks, and mobile apps through labs, CTFs, and bug bounties.) Tj T*
+() Tj T*
+/F2 10.5 Tf (EDUCATION) Tj T*
+/F1 9.5 Tf (B.E. Computer Science and Engineering \(Cybersecurity\) [2024 - Present]) Tj T*
+(Sri Shanmugha College of Engineering and Technology, Tamil Nadu, India) Tj T*
+() Tj T*
+/F2 10.5 Tf (EXPERIENCE) Tj T*
+/F1 9.5 Tf (Esperiya Studio - Software Project Design \(Sep 2025 - Jan 2026\)) Tj T*
+(  * Evaluated product architectures within a US-based team.) Tj T*
+(  * Identified design-level security flaws and misconfigurations.) Tj T*
+(Infoziant - Web Development Intern \(Jan 2025 - Jun 2025\)) Tj T*
+(  * Developed responsive React.js applications and integrated RESTful APIs.) Tj T*
+(  * Utilized AI-assisted development workflows.) Tj T*
+() Tj T*
+/F2 10.5 Tf (LEADERSHIP & PROFESSIONAL DEVELOPMENT) Tj T*
+/F1 9.5 Tf (One-year personal mentorship under Dr. V. Iraiyanbu \(Ex-IAS Officer\) focusing) Tj T*
+(on professional ethics, strategic thinking, discipline, and decision-making.) Tj T*
+() Tj T*
+/F2 10.5 Tf (TECHNICAL SKILLS & TOOLKIT EXPOSURE) Tj T*
+/F1 9.5 Tf (Web Security: Burp Suite, OWASP ZAP, SQLmap, WPScan, Nikto, Dirb, Gobuster,) Tj T*
+(              Nuclei, WhatWeb, CeWL, Crunch, OWASP Top 10, API Testing) Tj T*
+(Infrastructure: Nmap, Metasploit Framework, Nessus, Wireshark, Shodan,) Tj T*
+(                Proxychains, Tor, Netcat, Searchsploit) Tj T*
+(Mobile Security: MobSF, JADX, Android APK Static & Dynamic Analysis) Tj T*
+(Platforms & Dev: Kali Linux, BlackArch Linux, Windows, Python, JS, React.js, Git) Tj T*
+() Tj T*
+/F2 10.5 Tf (HANDS-ON PLATFORMS & CTF FIELD OPERATIONS) Tj T*
+/F1 9.5 Tf (* TryHackMe: 14 rooms completed, 4 badges earned, Top 30% ranking) Tj T*
+(* Hack The Box: Level 10, Beginner Track, Grade 2/3) Tj T*
+(* OffSec PG Play: Level 3, practicing machine exploitation) Tj T*
+(* BroncoCTF 2026 \(Team Tuxors\): 26/45 challenges, 839/3777 pts, Rank #208) Tj T*
+(* CREST CTF 2026: 8-hour CTF competition \(Pimpri Chinchwad University\)) Tj T*
+(* CDAC 2026 Bug Bounty: 36-hour vulnerability identification event) Tj T*
+() Tj T*
+/F2 10.5 Tf (CERTIFICATION TARGETS \(IN PROGRESS / ROADMAP GOALS\)) Tj T*
+/F1 9.5 Tf (CEH | OSCP | CompTIA PenTest+ | eJPT | eCPPT) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003075 00000 n 
+0000003143 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3216
+%%EOF
