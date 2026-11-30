@@ -5,7 +5,7 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="border-b border-[#22304A] bg-[#0D1220] py-20 lg:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -14,44 +14,52 @@ export function JourneySection() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-mono text-xs tracking-[0.18em] text-[#22D3EE]">
+          <p className="font-mono text-xs tracking-[0.18em] text-[var(--accent-primary)]">
             02 · JOURNEY
           </p>
-          <h2 className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h2 className="mt-2 font-sans text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Experience, Education &amp; Mentorship
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#A8B3CF] sm:text-base">
+          <p className="mt-2 max-w-2xl font-mono text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
             Chronological progression from software engineering foundations into
             architectural security analysis and ethical discipline.
           </p>
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {JOURNEY_ENTRIES.map((entry, idx) => (
-              <article
+              <motion.article
                 key={entry.id}
-                className="flex flex-col justify-between border border-[#22304A] bg-[#070912] p-6 transition-colors hover:border-[#22D3EE]"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.35,
+                  delay: idx * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col justify-between border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6 transition-colors hover:border-[var(--accent-primary)]"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-wider text-[#A8B3CF]">
-                    <span className="text-[#FACC15]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-wider text-[var(--text-muted)]">
+                    <span className="text-[var(--accent-secondary)]">
                       0{idx + 1} · {entry.category.toUpperCase()}
                     </span>
                     <span className="tabular-nums">{entry.period}</span>
                   </div>
 
-                  <h3 className="mt-3 font-sans text-xl font-semibold text-[#F8FAFC]">
+                  <h3 className="mt-3 font-sans text-xl font-semibold text-[var(--text-primary)]">
                     {entry.organization}
                   </h3>
-                  <p className="mt-1 font-mono text-xs tracking-wide text-[#22D3EE]">
+                  <p className="mt-1 font-mono text-xs tracking-wide text-[var(--accent-primary)]">
                     {entry.role}
                   </p>
 
-                  <ul className="mt-4 space-y-2 border-t border-[#22304A] pt-4 text-sm leading-relaxed text-[#A8B3CF]">
+                  <ul className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs leading-relaxed text-[var(--text-muted)] sm:text-[13px]">
                     {entry.highlights.map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
-                          className="mt-1 font-mono text-xs text-[#22D3EE]"
+                          className="mt-0.5 font-mono text-xs text-[var(--accent-primary)]"
                         >
                           &gt;
                         </span>
@@ -60,7 +68,7 @@ export function JourneySection() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </motion.div>

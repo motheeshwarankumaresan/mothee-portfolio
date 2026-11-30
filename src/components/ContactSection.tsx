@@ -1,4 +1,12 @@
-import { Check, Copy, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { PROFILE_LINKS } from '../data/navigation';
@@ -58,7 +66,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="border-b border-[#22304A] bg-[#0D1220] py-20 lg:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -67,13 +75,13 @@ export function ContactSection() {
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-mono text-xs tracking-[0.18em] text-[#22D3EE]">
+          <p className="font-mono text-xs tracking-[0.18em] text-[var(--accent-primary)]">
             08 · CONTACT // ESTABLISH CONNECTION
           </p>
-          <h2 className="mt-2 text-balance font-sans text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h2 className="mt-2 text-balance font-sans text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             IF THE EVIDENCE HOLDS UP, LET&apos;S TALK.
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A8B3CF] sm:text-base">
+          <p className="mt-3 max-w-2xl font-mono text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
             Open to cybersecurity opportunities, collaborations, technical
             discussions, and learning from the security community.
           </p>
@@ -81,24 +89,24 @@ export function ContactSection() {
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Left Direct Channels & Social Profiles */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="border border-[#22304A] bg-[#070912] p-6">
-                <h3 className="font-mono text-xs tracking-wider text-[#FACC15]">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6">
+                <h3 className="font-mono text-xs tracking-wider text-[var(--accent-secondary)]">
                   DIRECT CHANNELS
                 </h3>
 
-                <ul className="mt-5 space-y-4 text-sm">
+                <ul className="mt-5 space-y-4 font-mono text-xs sm:text-[13px]">
                   <li className="flex items-start gap-3">
                     <Mail
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] text-[#A8B3CF]">
+                      <p className="font-mono text-[11px] text-[var(--text-muted)]">
                         EMAIL
                       </p>
                       <a
                         href={`mailto:${PROFILE_LINKS.email}`}
-                        className="break-all text-[#F8FAFC] transition-colors hover:text-[#22D3EE]"
+                        className="break-all text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                       >
                         {PROFILE_LINKS.email}
                       </a>
@@ -107,16 +115,16 @@ export function ContactSection() {
 
                   <li className="flex items-start gap-3">
                     <Phone
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="font-mono text-[11px] text-[#A8B3CF]">
+                      <p className="font-mono text-[11px] text-[var(--text-muted)]">
                         PHONE
                       </p>
                       <a
                         href={PROFILE_LINKS.phoneHref}
-                        className="tabular-nums text-[#F8FAFC] transition-colors hover:text-[#22D3EE]"
+                        className="tabular-nums text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                       >
                         {PROFILE_LINKS.phone}
                       </a>
@@ -125,31 +133,33 @@ export function ContactSection() {
 
                   <li className="flex items-start gap-3">
                     <MapPin
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="font-mono text-[11px] text-[#A8B3CF]">
+                      <p className="font-mono text-[11px] text-[var(--text-muted)]">
                         LOCATION
                       </p>
-                      <p className="text-[#F8FAFC]">{PROFILE_LINKS.location}</p>
+                      <p className="text-[var(--text-primary)]">
+                        {PROFILE_LINKS.location}
+                      </p>
                     </div>
                   </li>
                 </ul>
               </div>
 
-              <div className="border border-[#22304A] bg-[#070912] p-6">
-                <h3 className="font-mono text-xs tracking-wider text-[#FACC15]">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6">
+                <h3 className="font-mono text-xs tracking-wider text-[var(--accent-secondary)]">
                   SECURITY &amp; SOCIAL PROFILES
                 </h3>
 
-                <ul className="mt-4 divide-y divide-[#22304A] font-mono text-xs">
+                <ul className="mt-4 divide-y divide-[var(--border-subtle)] font-mono text-xs">
                   <li className="py-2.5">
                     <a
                       href={PROFILE_LINKS.tryhackme}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between text-[#F8FAFC] transition-colors hover:text-[#22D3EE]"
+                      className="flex items-center justify-between text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                     >
                       <span>TRYHACKME</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -160,7 +170,7 @@ export function ContactSection() {
                       href={PROFILE_LINKS.hackthebox}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between text-[#F8FAFC] transition-colors hover:text-[#22D3EE]"
+                      className="flex items-center justify-between text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                     >
                       <span>HACK THE BOX</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -171,13 +181,13 @@ export function ContactSection() {
                       href={PROFILE_LINKS.offsec}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between text-[#F8FAFC] transition-colors hover:text-[#22D3EE]"
+                      className="flex items-center justify-between text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
                     >
                       <span>OFFSEC PG PLAY</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </li>
-                  <li className="flex items-center justify-between py-2.5 text-[#A8B3CF]">
+                  <li className="flex items-center justify-between py-2.5 text-[var(--text-muted)]">
                     <span>LINKEDIN</span>
                     <span className="text-[11px]">
                       {PROFILE_LINKS.linkedin ? (
@@ -185,7 +195,7 @@ export function ContactSection() {
                           href={PROFILE_LINKS.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#22D3EE] hover:underline"
+                          className="text-[var(--accent-primary)] hover:underline"
                         >
                           VIEW PROFILE
                         </a>
@@ -194,7 +204,7 @@ export function ContactSection() {
                       )}
                     </span>
                   </li>
-                  <li className="flex items-center justify-between py-2.5 text-[#A8B3CF]">
+                  <li className="flex items-center justify-between py-2.5 text-[var(--text-muted)]">
                     <span>GITHUB</span>
                     <span className="text-[11px]">
                       {PROFILE_LINKS.github ? (
@@ -202,7 +212,7 @@ export function ContactSection() {
                           href={PROFILE_LINKS.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#22D3EE] hover:underline"
+                          className="text-[var(--accent-primary)] hover:underline"
                         >
                           VIEW PROFILE
                         </a>
@@ -217,12 +227,12 @@ export function ContactSection() {
 
             {/* Right Validated Contact Form */}
             <div className="lg:col-span-7">
-              <div className="border border-[#22304A] bg-[#070912] p-6 sm:p-8">
-                <div className="border-b border-[#22304A] pb-4">
-                  <h3 className="font-mono text-xs tracking-wider text-[#22D3EE]">
+              <div className="border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6 sm:p-8">
+                <div className="border-b border-[var(--border-subtle)] pb-4">
+                  <h3 className="font-mono text-xs tracking-wider text-[var(--accent-primary)]">
                     MESSAGE DISPATCH FORM
                   </h3>
-                  <p className="mt-1 text-xs text-[#A8B3CF]">
+                  <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
                     Static portfolio build: validating here prepares your
                     message for your mail client or clipboard without claiming
                     server-side email delivery.
@@ -232,13 +242,13 @@ export function ContactSection() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="mt-6 space-y-5"
+                  className="mt-6 space-y-5 font-mono"
                 >
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block font-mono text-xs tracking-wider text-[#A8B3CF]"
+                        className="block font-mono text-xs tracking-wider text-[var(--text-muted)]"
                       >
                         NAME *
                       </label>
@@ -251,7 +261,7 @@ export function ContactSection() {
                         }
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Your full name"
-                        className="mt-2 w-full border border-[#22304A] bg-[#0D1220] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#A8B3CF]/50 focus:border-[#22D3EE] focus:outline-none"
+                        className="mt-2 w-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)]/50 focus:border-[var(--accent-primary)] focus:outline-none sm:text-sm"
                       />
                       {errors.name && (
                         <p
@@ -266,7 +276,7 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block font-mono text-xs tracking-wider text-[#A8B3CF]"
+                        className="block font-mono text-xs tracking-wider text-[var(--text-muted)]"
                       >
                         EMAIL *
                       </label>
@@ -279,7 +289,7 @@ export function ContactSection() {
                         }
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@domain.com"
-                        className="mt-2 w-full border border-[#22304A] bg-[#0D1220] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#A8B3CF]/50 focus:border-[#22D3EE] focus:outline-none"
+                        className="mt-2 w-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)]/50 focus:border-[var(--accent-primary)] focus:outline-none sm:text-sm"
                       />
                       {errors.email && (
                         <p
@@ -295,7 +305,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block font-mono text-xs tracking-wider text-[#A8B3CF]"
+                      className="block font-mono text-xs tracking-wider text-[var(--text-muted)]"
                     >
                       SUBJECT *
                     </label>
@@ -308,7 +318,7 @@ export function ContactSection() {
                       }
                       aria-invalid={Boolean(errors.subject)}
                       placeholder="Internship / Collaboration / Security Discussion"
-                      className="mt-2 w-full border border-[#22304A] bg-[#0D1220] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#A8B3CF]/50 focus:border-[#22D3EE] focus:outline-none"
+                      className="mt-2 w-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)]/50 focus:border-[var(--accent-primary)] focus:outline-none sm:text-sm"
                     />
                     {errors.subject && (
                       <p
@@ -323,7 +333,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block font-mono text-xs tracking-wider text-[#A8B3CF]"
+                      className="block font-mono text-xs tracking-wider text-[var(--text-muted)]"
                     >
                       MESSAGE *
                     </label>
@@ -336,7 +346,7 @@ export function ContactSection() {
                       }
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Write your message..."
-                      className="mt-2 w-full border border-[#22304A] bg-[#0D1220] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-[#A8B3CF]/50 focus:border-[#22D3EE] focus:outline-none"
+                      className="mt-2 w-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)]/50 focus:border-[var(--accent-primary)] focus:outline-none sm:text-sm"
                     />
                     {errors.message && (
                       <p
@@ -351,7 +361,7 @@ export function ContactSection() {
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 border border-[#22D3EE] bg-[#22D3EE] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#070912] transition-colors hover:bg-[#38BDF8] hover:border-[#38BDF8] cursor-pointer"
+                      className="inline-flex items-center gap-2 border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)] cursor-pointer"
                     >
                       <Send className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>PREPARE &amp; SEND MESSAGE</span>
@@ -360,7 +370,7 @@ export function ContactSection() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="border border-[#22304A] bg-[#0D1220] px-4 py-2.5 font-mono text-xs tracking-wider text-[#A8B3CF] transition-colors hover:border-[#22D3EE]/60 hover:text-[#F8FAFC] cursor-pointer"
+                      className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono text-xs tracking-wider text-[var(--text-muted)] transition-colors hover:border-[var(--accent-primary)]/60 hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       CLEAR
                     </button>
@@ -370,12 +380,12 @@ export function ContactSection() {
                 {preparedPayload && (
                   <div
                     role="status"
-                    className="mt-6 border border-[#22D3EE] bg-[#0D1220] p-4"
+                    className="mt-6 border border-[var(--accent-primary)] bg-[var(--bg-secondary)] p-4"
                   >
-                    <p className="font-mono text-xs font-semibold text-[#22D3EE]">
+                    <p className="font-mono text-xs font-semibold text-[var(--accent-primary)]">
                       VALIDATION PASSED — READY FOR DISPATCH
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A8B3CF]">
+                    <p className="mt-1 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
                       No backend mail server is connected to this static
                       portfolio, so your message was not transmitted
                       automatically. Use your mail client or copy the formatted
@@ -387,7 +397,7 @@ export function ContactSection() {
                           PROFILE_LINKS.email,
                           preparedPayload
                         )}
-                        className="inline-flex items-center gap-2 border border-[#22D3EE] bg-[#22D3EE] px-4 py-2 font-mono text-xs font-semibold text-[#070912] transition-colors hover:bg-[#38BDF8] hover:border-[#38BDF8]"
+                        className="inline-flex items-center gap-2 border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold text-[var(--bg-primary)] transition-colors hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)]"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>OPEN EMAIL CLIENT</span>
@@ -395,11 +405,14 @@ export function ContactSection() {
                       <button
                         type="button"
                         onClick={handleCopyPayload}
-                        className="inline-flex items-center gap-2 border border-[#22304A] bg-[#070912] px-4 py-2 font-mono text-xs text-[#F8FAFC] transition-colors hover:border-[#22D3EE] hover:text-[#22D3EE] cursor-pointer"
+                        className="inline-flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2 font-mono text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] cursor-pointer"
                       >
                         {copied ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                            <Check
+                              className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                              aria-hidden="true"
+                            />
                             <span>COPIED TO CLIPBOARD</span>
                           </>
                         ) : (

@@ -11,32 +11,35 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#070912] py-14">
+    <footer className="bg-[var(--bg-primary)] py-14">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-[#22304A] pb-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--border-subtle)] pb-12 lg:grid-cols-12">
           {/* Brand & Terminal Exit */}
           <div className="space-y-4 lg:col-span-5">
-            <p className="font-mono text-base font-bold tracking-wider text-[#F8FAFC]">
+            <p className="font-mono text-base font-bold tracking-wider text-[var(--text-primary)]">
               MOTHEE.LOG
             </p>
-            <p className="font-mono text-xs tracking-wider text-[#22D3EE]">
+            <p className="font-mono text-xs tracking-wider text-[var(--accent-primary)]">
               ASPIRING PENETRATION TESTER // ASPIRING RED TEAMER
             </p>
-            <p className="text-sm text-[#A8B3CF]">
+            <p className="font-mono text-xs text-[var(--text-muted)]">
               Hack Legally. Learn Continuously. Secure Digitally.
             </p>
 
-            <div className="border border-[#22304A] bg-[#0D1220] p-4 font-mono text-xs">
+            <div className="border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 font-mono text-xs">
               <div>
-                <span className="text-[#22D3EE]">root@mothee:~$</span>{' '}
-                <span className="text-[#F8FAFC]">exit</span>
+                <span className="text-[var(--accent-primary)]">
+                  root@mothee:~$
+                </span>{' '}
+                <span className="text-[var(--text-primary)]">exit</span>
               </div>
-              <div className="mt-1.5 text-[#A8B3CF]">
-                <span className="text-[#FACC15]">&gt; </span>Session closed.
+              <div className="mt-1.5 text-[var(--text-muted)]">
+                <span className="text-[var(--accent-secondary)]">&gt; </span>
+                Session closed.
               </div>
-              <div className="text-[#A8B3CF]">
-                <span className="text-[#FACC15]">&gt; </span>Keep learning. Keep
-                building. Keep securing.
+              <div className="text-[var(--text-muted)]">
+                <span className="text-[var(--accent-secondary)]">&gt; </span>
+                Keep learning. Keep building. Keep securing.
                 <span aria-hidden="true" className="terminal-cursor ml-1.5" />
               </div>
             </div>
@@ -44,7 +47,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-4">
-            <p className="font-mono text-xs tracking-wider text-[#FACC15]">
+            <p className="font-mono text-xs tracking-wider text-[var(--accent-secondary)]">
               NAVIGATION
             </p>
             <nav
@@ -59,7 +62,7 @@ export function Footer() {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className="text-[#A8B3CF] transition-colors hover:text-[#22D3EE]"
+                  className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)]"
                 >
                   {item.label}
                 </a>
@@ -69,14 +72,14 @@ export function Footer() {
 
           {/* Social & Direct Contact */}
           <div className="lg:col-span-3">
-            <p className="font-mono text-xs tracking-wider text-[#FACC15]">
+            <p className="font-mono text-xs tracking-wider text-[var(--accent-secondary)]">
               CONNECT
             </p>
             <ul className="mt-4 space-y-2.5 font-mono text-xs">
               <li>
                 <a
                   href={`mailto:${PROFILE_LINKS.email}`}
-                  className="break-all text-[#A8B3CF] transition-colors hover:text-[#22D3EE]"
+                  className="break-all text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)]"
                 >
                   {PROFILE_LINKS.email}
                 </a>
@@ -86,7 +89,7 @@ export function Footer() {
                   href={PROFILE_LINKS.tryhackme}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#A8B3CF] transition-colors hover:text-[#22D3EE]"
+                  className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)]"
                 >
                   TryHackMe
                 </a>
@@ -96,7 +99,7 @@ export function Footer() {
                   href={PROFILE_LINKS.hackthebox}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#A8B3CF] transition-colors hover:text-[#22D3EE]"
+                  className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)]"
                 >
                   Hack The Box
                 </a>
@@ -106,7 +109,7 @@ export function Footer() {
                   href={PROFILE_LINKS.offsec}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#A8B3CF] transition-colors hover:text-[#22D3EE]"
+                  className="text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)]"
                 >
                   OffSec PG Play
                 </a>
@@ -115,7 +118,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-2 font-mono text-[11px] text-[#A8B3CF] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-2 font-mono text-[11px] text-[var(--text-muted)] sm:flex-row sm:items-center">
           <p className="tabular-nums">
             &copy; {currentYear} Motheeshwaran Kumaresan (MOTHEE).
           </p>

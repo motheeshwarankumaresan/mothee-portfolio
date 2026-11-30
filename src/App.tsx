@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArsenalSection } from './components/ArsenalSection';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
+import { CyberWorldGame } from './components/CyberWorldGame';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { IntelSection } from './components/IntelSection';
@@ -11,10 +12,44 @@ import { OperationsAndCertsSection } from './components/OperationsAndCertsSectio
 import { SkillsAndPlatformsSection } from './components/SkillsAndPlatformsSection';
 import { WhoamiSection } from './components/WhoamiSection';
 import { NAV_SECTIONS } from './data/navigation';
+import { CYBER_THEMES, type CyberThemeId } from './data/themes';
+
+function getInitialTheme(): CyberThemeId {
+  try {
+    const saved = window.localStorage.getItem('mothee_theme');
+    if (saved && CYBER_THEMES.some((t) => t.id === saved)) {
+      return saved as CyberThemeId;
+    }
+  } catch {
+    // Ignore storage access failures in sandboxed contexts
+  }
+  return 'cyber-night';
+}
+
+function isAutostartRequested(): boolean {
+  try {
+    return new URLSearchParams(window.location.search).get('autostart') === '1';
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
+  const [themeId, setThemeId] = useState<CyberThemeId>(getInitialTheme);
+  const [autostartGame] = useState<boolean>(isAutostartRequested);
+  const [worldOpen, setWorldOpen] = useState<boolean>(isAutostartRequested);
+
+  // Sync active theme attribute to root element
+  useEffect(() => {
+    document.documentElement.dataset.theme = themeId;
+    try {
+      window.localStorage.setItem('mothee_theme', themeId);
+    } catch {
+      // Ignore storage access failures
+    }
+  }, [themeId]);
 
   const navigateToSection = useCallback((sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -24,8 +59,26 @@ export default function App() {
     }
   }, []);
 
-  // Global CTRL+K / CMD+K command palette shortcut
+  const handleOpenWorld = useCallback(() => {
+    setCommandPaletteOpen(false);
+    setWorldOpen(true);
+  }, []);
+
+  const handleExitWorld = useCallback(
+    (targetSectionId?: string) => {
+      setWorldOpen(false);
+      if (targetSectionId) {
+        window.setTimeout(() => {
+          navigateToSection(targetSectionId);
+        }, 60);
+      }
+    },
+    [navigateToSection]
+  );
+
+  // Global CTRL+K / CMD+K command palette shortcut (disabled while inside full-viewport game shell)
   useEffect(() => {
+    if (worldOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -34,10 +87,11 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [worldOpen]);
 
-  // Active section tracking via IntersectionObserver
+  // Active section tracking via IntersectionObserver when in dossier view
   useEffect(() => {
+    if (worldOpen) return;
     const sectionElements = NAV_SECTIONS.map((sec) =>
       document.getElementById(sec.id)
     ).filter((el): el is HTMLElement => el !== null);
@@ -61,17 +115,38 @@ export default function App() {
 
     sectionElements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [worldOpen]);
+
+  if (worldOpen) {
+    return (
+      <CyberWorldGame
+        themeId={themeId}
+        autostart={autostartGame}
+        onExitToPortfolio={handleExitWorld}
+      />
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-[#070912] text-[#F8FAFC]">
+    <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      {/* Subtle CRT terminal scanline layer for dossier view */}
+      <div
+        aria-hidden="true"
+        className="cyber-scanlines pointer-events-none fixed inset-0 z-30 opacity-40"
+      />
+
       <Navbar
         activeSection={activeSection}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        onLaunchWorld={handleOpenWorld}
       />
 
       <main>
-        <Hero />
+        <Hero
+          themeId={themeId}
+          onChangeTheme={setThemeId}
+          onLaunchWorld={handleOpenWorld}
+        />
         <WhoamiSection />
         <JourneySection />
         <ArsenalSection />
@@ -87,6 +162,9 @@ export default function App() {
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
         onNavigateSection={navigateToSection}
+        onLaunchWorld={handleOpenWorld}
+        themeId={themeId}
+        onChangeTheme={setThemeId}
       />
     </div>
   );
